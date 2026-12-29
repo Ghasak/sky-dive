@@ -10,7 +10,7 @@
 
 Press **Control + Space** to bring up the panel. Try **“Open Notes”** or **“Show all windows.”** Switch to typing when the room is noisy. Press **Esc twice** to stop a task.
 
-![A spoken request to open Notes goes through local speech recognition and a built-in shortcut to macOS.](docs/voice.svg)
+![A spoken request to open Notes goes through local speech recognition and a built-in shortcut to macOS.](docs/voice.png)
 
 | Try it | What happens |
 | --- | --- |
@@ -73,7 +73,7 @@ Find these controls in **System Settings → Privacy & Security**. Use the menu 
 
 ## How it works
 
-![The floating panel sends requests to a TypeScript agent. It uses a local Ollama model, a Swift helper and local SQLite memory.](docs/architecture.svg)
+![The floating panel sends requests to a TypeScript agent. It uses a local Ollama model, a Swift helper and local SQLite memory.](docs/architecture.png)
 
 The React panel sends text and microphone input through Electron. The Swift helper handles speech and macOS controls. For tasks that need reasoning, the agent gives the local model tools to choose from and checks the results.
 
