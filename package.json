@@ -1,0 +1,35 @@
+{
+  "name": "sky-dive",
+  "version": "1.0.0",
+  "description": "A small floating cloud that listens and controls your Mac.",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:helper": "swift build -c release --package-path native && mkdir -p native/build && cp -f native/.build/release/sky-dive-helper native/build/sky-dive-helper",
+    "build:electron": "esbuild electron/main.ts electron/preload.ts --bundle --platform=node --format=cjs --target=node22 --external:electron --outdir=dist-electron --out-extension:.js=.cjs",
+    "build": "npm run build:helper && npm run build:electron && vite build",
+    "app": "npm run build && bash scripts/build-app.sh",
+    "update": "bash scripts/update.sh"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
