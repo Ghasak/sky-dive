@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" width="960" height="432" role="img" aria-labelledby="architecture-title architecture-desc" font-family="Geist, system-ui, sans-serif">
+<title id="architecture-title">Sky Dive on one Mac</title>
+<desc id="architecture-desc">The floating panel sends requests to the agent. The agent can call a local Ollama model, run Mac actions with the Swift helper or use local memory.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+<rect width="960" height="432" rx="16" fill="#f5f5f5"/>
+<text x="32" y="36" fill="#bf4520" font-family="Geist Mono, monospace" font-size="13" font-weight="600" letter-spacing="2">02   /   ARCHITECTURE</text>
+<text x="32" y="80" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="34">One agent coordinates the work on your Mac.</text>
+<path d="M248 256 H324" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M568 236 H612 Q620 236 620 228 V160 Q620 152 628 152 H676" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M568 256 H676" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M568 276 H612 Q620 276 620 284 V352 Q620 360 628 360 H676" stroke="#4f5d75" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="32" y="216" width="216" height="80" rx="40" fill="#ececec" stroke="#5a6580" stroke-width="1.5"/>
+<text x="140" y="250" text-anchor="middle" font-size="20" font-weight="600" fill="#2d3142">Floating panel</text>
+<text x="140" y="275" text-anchor="middle" font-size="16" fill="#4f5d75">Voice or text</text>
+<rect x="328" y="216" width="240" height="80" rx="12" fill="#2d3142" stroke="#2d3142" stroke-width="1.5"/>
+<text x="448" y="250" text-anchor="middle" font-size="20" font-weight="600" fill="#f5f5f5">Sky Dive agent</text>
+<text x="448" y="275" text-anchor="middle" font-size="16" fill="#e1e4eb">Electron + TypeScript</text>
+<rect x="680" y="112" width="248" height="80" rx="12" fill="#fbeae4" stroke="#bf4520" stroke-width="1.5"/>
+<text x="804" y="146" text-anchor="middle" font-size="20" font-weight="600" fill="#a73b1b">Ollama</text>
+<text x="804" y="171" text-anchor="middle" font-size="16" fill="#4f5d75">Local model</text>
+<rect x="680" y="216" width="248" height="80" rx="12" fill="#fff" stroke="#5a6580" stroke-width="1.5"/>
+<text x="804" y="250" text-anchor="middle" font-size="20" font-weight="600" fill="#2d3142">Swift helper</text>
+<text x="804" y="275" text-anchor="middle" font-size="16" fill="#4f5d75">Mac controls and speech</text>
+<rect x="680" y="320" width="248" height="80" rx="12" fill="#fff" stroke="#5a6580" stroke-width="1.5"/>
+<text x="804" y="354" text-anchor="middle" font-size="20" font-weight="600" fill="#2d3142">SQLite</text>
+<text x="804" y="379" text-anchor="middle" font-size="16" fill="#4f5d75">Local task memory</text>
+</svg>
