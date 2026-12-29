@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Inspect the full history of each outgoing branch or tag, including deleted files.
+set -euo pipefail
+export PATH="$(git rev-parse --git-path bin):$PATH"
+while read -r ref tip remote old; do
+  [[ "$tip" =~ ^0+$ ]] && continue
+  git rev-parse --verify "$tip^{commit}" >/dev/null
+  paths="$(git log --name-only --no-renames --format= -m "$tip" --)"
+  if grep -Eiq '(^|/)(\.env[^/]*|\.DS_Store|\.claude|\.codex|node_modules|\.build|recordings|release|settings\.json|status\.json|credentials[^/]*|secrets[^/]*)(/|$)|\.(sqlite[0-9]*|db[0-9]*|sql|dump)([-.].*)?$|\.(bak|log|key|pem|p12|pfx|cer|plist|wav|m4a|zip|dmg|gguf)$' <<<"$paths"; then
+    echo "Push stopped. Check the history for private files or build output." >&2
+    exit 1
+  fi
+  if git log --format='%ae%n%ce' "$tip" | grep -Eiv '@users\.noreply\.github\.com$' >/dev/null; then
+    echo "Push stopped. Use a GitHub no-reply address for author and committer." >&2
+    exit 1
+  fi
+  gitleaks git --redact --no-banner --ignore-gitleaks-allow --log-opts="-m $tip" . </dev/null
+done
